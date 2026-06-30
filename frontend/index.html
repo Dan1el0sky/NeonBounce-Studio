@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeonBounce Studio</title>
+    <link rel="stylesheet" href="/index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <main class="canvas-container">
+        <canvas id="main-canvas" width="1080" height="1920"></canvas>
+        <div id="safe-zone-overlay" class="hidden"></div>
+      </main>
+
+      <aside class="control-sidebar">
+        <header>
+          <h1>NeonBounce Studio</h1>
+        </header>
+
+        <div class="settings-accordion">
+          <!-- Source Select -->
+          <details open>
+            <summary>Source Select</summary>
+            <div class="setting-group">
+              <label for="search-query">YouTube Music Search:</label>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="search-query"
+                  placeholder="e.g. Levitating"
+                />
+                <button id="btn-search">Search</button>
+              </div>
+              <div id="search-results"></div>
+
+              <div class="divider">OR</div>
+
+              <label for="preset-melody">Copyright-Free Presets:</label>
+              <select id="preset-melody">
+                <option value="fur_elise">Beethoven - Für Elise</option>
+                <option value="danse_macabre">
+                  Camille Saint-Saëns - Danse Macabre
+                </option>
+                <option value="canon_in_d">Pachelbel - Canon in D</option>
+                <option value="turkish_march">Mozart - Turkish March</option>
+                <option value="coffin_dance">Traditional - Coffin Dance</option>
+                <option value="winter">Vivaldi - Four Seasons (Winter)</option>
+              </select>
+            </div>
+          </details>
+
+          <!-- Simulation Modes -->
+          <details open>
+            <summary>Simulation Modes</summary>
+            <div class="setting-group">
+              <div class="mode-grid">
+                <button class="mode-btn active" data-mode="CLASSIC">
+                  Classic
+                </button>
+                <button class="mode-btn" data-mode="INFINITE_LOOP">
+                  Infinite Loop
+                </button>
+                <button class="mode-btn" data-mode="DESTRUCTION">
+                  Destruction
+                </button>
+                <button class="mode-btn" data-mode="ACCUMULATION">
+                  Accumulation
+                </button>
+                <button class="mode-btn" data-mode="COLLISION">
+                  Collision
+                </button>
+                <button class="mode-btn" data-mode="WEB_EXPANSION">
+                  Web Expansion
+                </button>
+                <button class="mode-btn" data-mode="TRAIL_EXPANSION">
+                  Trail Expansion
+                </button>
+                <button class="mode-btn" data-mode="SPIRAL">Spiral</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Physics Engine -->
+          <details>
+            <summary>Physics Engine</summary>
+            <div class="setting-group">
+              <label
+                >Gravity
+                <input
+                  type="range"
+                  id="gravity-slider"
+                  min="0"
+                  max="20"
+                  step="0.1"
+                  value="9.8"
+                />
+                <span id="gravity-val">9.8</span>
+              </label>
+              <label
+                >Bounciness (Restitution)
+                <input
+                  type="range"
+                  id="restitution-slider"
+                  min="0"
+                  max="1.5"
+                  step="0.01"
+                  value="0.95"
+                />
+                <span id="restitution-val">0.95</span>
+              </label>
+              <label
+                >Rotation Speed
+                <input
+                  type="range"
+                  id="rotation-slider"
+                  min="-5"
+                  max="5"
+                  step="0.1"
+                  value="1.0"
+                />
+                <span id="rotation-val">1.0</span>
+              </label>
+              <label
+                >Circle Gap Size
+                <input
+                  type="range"
+                  id="gap-slider"
+                  min="10"
+                  max="200"
+                  step="1"
+                  value="60"
+                />
+                <span id="gap-val">60</span>
+              </label>
+            </div>
+          </details>
+
+          <!-- Visual Customization -->
+          <details>
+            <summary>Visual Customization</summary>
+            <div class="setting-group">
+              <label
+                >Glow Radius
+                <input
+                  type="range"
+                  id="glow-slider"
+                  min="0"
+                  max="50"
+                  step="1"
+                  value="15"
+                />
+                <span id="glow-val">15</span>
+              </label>
+              <label
+                >Trail Length
+                <input
+                  type="range"
+                  id="trail-slider"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="20"
+                />
+                <span id="trail-val">20</span>
+              </label>
+              <label
+                >Particle Count
+                <input
+                  type="range"
+                  id="particles-slider"
+                  min="0"
+                  max="200"
+                  step="1"
+                  value="30"
+                />
+                <span id="particles-val">30</span>
+              </label>
+              <label
+                >Emoji Face
+                <select id="emoji-select">
+                  <option value="none">None (Solid Color)</option>
+                  <option value="random">Random Every Bounce</option>
+                  <option value="😀">😀 Grinning</option>
+                  <option value="😎">😎 Cool</option>
+                  <option value="😲">😲 Shocked</option>
+                </select>
+              </label>
+            </div>
+          </details>
+
+          <!-- Synthesizer Settings -->
+          <details>
+            <summary>Audio Settings</summary>
+            <div class="setting-group">
+              <label
+                >Synth Preset
+                <select id="synth-preset">
+                  <option value="piano">Grand Piano</option>
+                  <option value="xylophone">Xylophone</option>
+                  <option value="musicbox">Music Box</option>
+                  <option value="8bit">8-Bit Retro</option>
+                  <option value="guitar">Acoustic Guitar</option>
+                </select>
+              </label>
+            </div>
+          </details>
+
+          <!-- Export Manager -->
+          <details open>
+            <summary>Export Manager</summary>
+            <div class="setting-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="safe-zone-toggle" />
+                <label for="safe-zone-toggle">Show Safe Zones Guide</label>
+              </div>
+              <label
+                >Target Platform
+                <select id="platform-select">
+                  <option value="tiktok">TikTok</option>
+                  <option value="youtube_shorts">YouTube Shorts</option>
+                </select>
+              </label>
+              <label
+                >Seed Lock
+                <div class="input-row">
+                  <input
+                    type="text"
+                    id="seed-input"
+                    placeholder="Random seed"
+                  />
+                  <button id="btn-search-duration">Auto-Find 60s</button>
+                </div>
+              </label>
+              <button id="btn-export" class="primary-btn">
+                Start 60FPS Export
+              </button>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
