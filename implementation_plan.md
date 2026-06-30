@@ -34,6 +34,15 @@ sequenceDiagram
 
 ---
 
+## System Launch & Setup (Multi-OS)
+
+To provide an easy setup experience across Windows and Linux, the repository includes:
+- **`run.bat` (Launch Script):** Automates launching the application on Windows. Checks for Python, Node.js, and Docker. Offers two options:
+  1. Launch the local FastAPI backend (creating `.venv` and installing `requirements.txt`) and Vite frontend concurrently.
+  2. Launch the stack using `docker-compose up`.
+
+---
+
 ## Part 1: Backend Architecture & Implementation Steps
 
 The backend handles heavy media downloads, audio-to-MIDI neural network transcribing, and symbolic melody processing.
@@ -68,7 +77,10 @@ The backend handles heavy media downloads, audio-to-MIDI neural network transcri
 ### Step 2: Audio Downloader & Resampler
 **File:** `backend/utils/downloader.py`
 - Expose `POST /api/transcribe { "videoId": "string" }`.
-- Invoke `yt-dlp` with options to download *only audio* in the best format.
+- This endpoint is **asynchronous**: it immediately queues a background task using FastAPI's `BackgroundTasks` and returns `{ "task_id": "uuid", "status": "processing" }`.
+- Expose a polling endpoint `GET /api/tasks/{task_id}` that returns status `"processing"`, `"completed"`, or `"failed"`.
+- When completed, it returns the compiled JSON note sequence.
+- Invoke `yt-dlp` in the background task with options to download *only audio* in the best format.
 - Use `ffmpeg` to resample the audio to **22050Hz, monophonic, WAV format** (optimized for Spotify's Basic Pitch input shape to speed up inference).
 - Clean up intermediate raw files after processing.
 
@@ -86,7 +98,7 @@ Since raw transcription yields overlapping chords and background noise, the ball
 3. Apply a **Highest-Pitch Monophonic Filter**:
    - Loop through all notes sorted by onset time.
    - If two or more notes overlap in time, discard the lower-pitched notes (keeping the melody line).
-   - If there are silent gaps larger than 2 seconds, shift notes or fill gaps to keep the video engaging.
+   - If there are silent gaps larger than 2 seconds, **shift all subsequent notes earlier in time** to eliminate the gap. This keeps the visual ball moving and maintains a steady rhythmic flow without introducing placeholder notes.
 4. Export the notes into a simple JSON array:
    ```json
    {

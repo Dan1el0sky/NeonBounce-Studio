@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+ytmusicapi
+yt-dlp
+basic-pitch
+pretty_midi
+mido
+pydub
+pytest
+httpx
+black
+ruff
+mypy
+pytest-mock
+pytest-asyncio
